@@ -1,0 +1,123 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "RAVE: Preprocess Dataset",
+      "type": "shell",
+      "command": "rave preprocess --input_path data/raw/audio --output_path data/processed/audio",
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "RAVE: Train v2",
+      "type": "shell",
+      "command": "rave train --config v2 --db_path data/processed/audio --out_path experiments --name ${input:experimentName}",
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "RAVE: Train v2_small (less GPU memory)",
+      "type": "shell",
+      "command": "rave train --config v2_small --db_path data/processed/audio --out_path experiments --name ${input:experimentName}",
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "RAVE: Export Model",
+      "type": "shell",
+      "command": "rave export --run ${input:runPath} --streaming",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "RAVE: Generate Audio",
+      "type": "shell",
+      "command": "rave generate ${input:modelPath} ${input:inputPath} --out ${input:outputPath}",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Start TensorBoard",
+      "type": "shell",
+      "command": "tensorboard --logdir experiments --port 6006",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Explore: Interactive Mode",
+      "type": "shell",
+      "command": "python scripts/explore_latent.py --model ${input:modelPath} --interactive",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Generate from Favorites",
+      "type": "shell",
+      "command": "python scripts/batch_generate.py --favorites favorites/latent_bookmarks.json --output favorites/audio/batch_${input:batchName}/",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "experimentName",
+      "type": "promptString",
+      "description": "Name for this training experiment"
+    },
+    {
+      "id": "runPath",
+      "type": "promptString",
+      "description": "Path to training run directory (e.g., experiments/my_experiment)"
+    },
+    {
+      "id": "modelPath",
+      "type": "promptString",
+      "description": "Path to exported model (.ts file)",
+      "default": "models/exported/latest.ts"
+    },
+    {
+      "id": "inputPath",
+      "type": "promptString",
+      "description": "Path to input audio file or directory"
+    },
+    {
+      "id": "outputPath",
+      "type": "promptString",
+      "description": "Path for output files",
+      "default": "output/"
+    },
+    {
+      "id": "batchName",
+      "type": "promptString",
+      "description": "Name for this batch generation"
+    }
+  ]
+}

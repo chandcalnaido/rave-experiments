@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Explore Latent Space",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/explore_latent.py",
+      "args": ["--model", "models/exported/latest.ts", "--interactive"],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    },
+    {
+      "name": "Batch Generate from Favorites",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/batch_generate.py",
+      "args": ["--favorites", "favorites/latent_bookmarks.json", "--output", "favorites/audio/batch/"],
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    },
+    {
+      "name": "Current File",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+      }
+    },
+    {
+      "name": "Jupyter Notebook",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "jupyter",
+      "args": ["notebook", "--notebook-dir=${workspaceFolder}/notebooks"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+name: rave-exp
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pytorch>=2.0
+  - torchaudio
+  - numpy>=1.23.3
+  - scipy=1.10.0
+  - librosa>=0.9.2
+  - soundfile
+  - pyyaml>=6.0
+  - tqdm>=4.64.1
+  - tensorboard
+  - jupyter
+  - ipywidgets
+  - matplotlib
+  - pandas
+  - ffmpeg
+  - pip
+  - pip:
+      - acids-rave>=2.3.0
+      - pytorch_lightning==1.9.0
+      - einops>=0.5.0
+      - gin-config
+      - auraloss>=0.4.0
+      - mido>=1.2.10
+      - python-rtmidi>=1.5.0
+      - sounddevice>=0.4.6
+      - scikit-learn>=1.1.2

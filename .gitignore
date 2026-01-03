@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (large files)
+data/raw/
+data/processed/audio/
+data/processed/conditions/
+
+# Models (large files)
+models/checkpoints/
+*.ts
+*.pt
+*.ckpt
+*.pth
+
+# Keep directory structure
+!models/checkpoints/.gitkeep
+!models/exported/.gitkeep
+
+# Experiment outputs (large)
+experiments/*/logs/
+experiments/*/samples/
+experiments/**/lightning_logs/
+experiments/**/*.ckpt
+
+# Favorites audio (can be regenerated)
+favorites/audio/*.wav
+!favorites/audio/.gitkeep
+
+# Keep bookmarks and sessions
+!favorites/latent_bookmarks.json
+!favorites/sessions/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+tensorboard/
+
+# Temporary files
+*.tmp
+*.temp
